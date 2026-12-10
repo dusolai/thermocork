@@ -23,7 +23,7 @@ app/
 ├── sobre-nosotros/         Empresa, ecología, presencia internacional
 ├── formacion/              Red de aplicadores certificados
 ├── ayudas/                 Subvenciones + calculadora de ahorro
-├── contacto/               Formulario real + datos
+├── contacto/               Botón de WhatsApp + datos de contacto
 ├── legal/                  Aviso legal · Privacidad · Cookies
 ├── sitemap.ts / robots.ts  SEO técnico
 
@@ -69,11 +69,24 @@ Crea `.env.local`:
 NEXT_PUBLIC_BASE_PATH=
 ```
 
-## Formulario de presupuesto
+## Contacto: solo WhatsApp
 
-No hay backend: el formulario redacta la solicitud y la abre en el WhatsApp del
-visitante, dirigida al número de `CONTACT.phoneIntl` (`lib/site.ts`). Lo envía el
-visitante, así que la web no recoge ni guarda datos personales.
+**No hay formulario.** Hasta el 10-12-2026 lo había: siete campos (perfil, CIF,
+nombre, teléfono, tipo de obra, metros y la casilla de privacidad) que al final
+no enviaban nada, sino que redactaban un mensaje y lo abrían en el WhatsApp del
+visitante para que lo mandara él. Es decir: todo el papeleo delante, y la
+conversación igual.
+
+Ahora queda el botón, que lleva al mismo sitio en un toque: `CONTACT.whatsapp`
+(`lib/site.ts`), hoy el número público de Thermocork. Quien quiera contar su
+obra la cuenta hablando.
+
+Dos consecuencias que conviene no perder de vista:
+
+- La web **no recoge ni un dato**, así que no hay tratamiento que informar ni
+  casilla que marcar: el aviso del artículo 13 del RGPD se queda en una línea.
+- Lo que antes llegaba ordenado en una ficha ahora llega como una conversación.
+  Eso solo es mejor si alguien (o algo) la recoge al otro lado.
 
 ## Despliegue
 
